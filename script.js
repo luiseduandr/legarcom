@@ -76,8 +76,14 @@ var IC={
 };
 
 /* ---------- cardápio ---------- */
-var SAL=[['Muçarela',40,52,60],['Calabresa',40,52,60],['Portuguesa',40,52,60],['Vegetariana',40,52,60],['Frango',40,50,60],['Presunto',40,50,60],['Atum',40,50,60],['Americana',40,50,60],['4 Queijo',45,55,65],['Bacon',45,55,65],['Carne Seca',45,55,65],['El Shaddai',45,55,65],['Frango Catupiry',45,55,65],['Salame',45,55,65],['Siciliana',45,55,65],['Nordestina',45,55,65]];
-var DOC=[['Banana e Canela',40,50,60],['Romeu e Julieta',40,50,60],['Coco e Leite Ninho',40,50,60],['M&M e Chocolate',40,50,60],['Morango e Brigadeiro',45,55,65],['Chocolate Meio Amargo',45,55,65],['Morango e Banana',45,55,65],['Doce de Leite e Uvas Verdes',45,55,65]];
+/* Cardápio da Pizzaria El Shaddai conferido nas 9 páginas enviadas em 2026-12-13
+   (pizza salgada/doce, X-simples/especial, adicionais, pastel, combos, batata,
+   sucos e cremes). Bebidas (refri/água) e Espetinhos não estavam nas páginas:
+   seguem como estavam. Ao trocar o cardápio de novo, suba CARDAPIO_VER — é ele
+   que faz o aparelho já em uso receber os preços novos (atualizaCardapio). */
+var CARDAPIO_VER=1;
+var SAL=[['Muçarela',45,55,65],['Calabresa',45,55,65],['Portuguesa',50,60,70],['Vegetariana',45,55,65],['Frango',45,55,65],['Presunto',45,55,65],['Atum',45,55,65],['Americana',45,55,65],['4 Queijo',50,60,70],['Bacon',50,60,70],['Carne Seca',50,60,70],['El Shaddai',50,60,70],['Frango Catupiry',50,60,70],['Salame',50,60,70],['Siciliana',50,60,70],['Nordestina',50,60,70]];
+var DOC=[['Banana e Canela',45,55,65],['Romeu e Julieta',45,55,65],['Coco e Leite Ninho',45,55,65],['M&M e Chocolate',45,55,65],['Abacaxi e Chocolate',50,60,70],['Morango e Brigadeiro',50,60,70],['Chocolate Meio Amargo',50,60,70],['Morango e Banana',50,60,70],['Doce de Leite e Uvas Verdes',50,60,70]];
 var SAB0=[];
 SAL.forEach(function(a){SAB0.push({nome:a[0],tipo:'Salgadas',preco:{P:cents(a[1]),M:cents(a[2]),G:cents(a[3])}})});
 DOC.forEach(function(a){SAB0.push({nome:a[0],tipo:'Doces',preco:{P:cents(a[1]),M:cents(a[2]),G:cents(a[3])}})});
@@ -90,20 +96,20 @@ function fs(nome,preco){var e=f(nome,preco,'');e.sabor=true;return e}
 function v(nome,vars){return {nome:nome,det:'',vars:vars.map(function(x){return {rot:x[0],preco:cents(x[1])}})}}
 var CATS0=[
   {id:'pizza',nome:'Pizzas',itens:[]},
-  {id:'xs',nome:'X-Simples',itens:[f('Misto simples',9),f('X-Simples',12),f('X-Salada simples',14),f('X-Frango simples',16),f('X-Nuggts',20),f('X-Bacon simples',22),f('X-Tudo Simples',25)]},
-  {id:'xe',nome:'X-Especial',itens:[f('X Smash Burguer',24),f('X-Picles Burguer',27),f('X-Calabresa Especial',29),f('X-Carne Seca Especial',33),f('X-Tudo Mega Turbo',35),f('X-Tudo El Shaddai',37)]},
-  {id:'ad',nome:'Adicionais',itens:[f('Ovo',2),f('Molho verde 50 g',3),f('Molho picante 50 g',3),f('Baconese 50 g',4),f('Carne artesanal 90 g',5)]},
+  {id:'xs',nome:'X-Simples',itens:[f('Misto simples',10),f('X-Simples',14),f('X-Salada simples',16),f('X-Frango simples',18),f('X-Nuggts',22),f('X-Bacon simples',25),f('X-Tudo Simples',29.9)]},
+  {id:'xe',nome:'X-Especial',itens:[f('X Smash Burguer',26),f('X-Picles Burguer',28),f('X-Calabresa Especial',30),f('X-Carne Seca Especial',37),f('X-Tudo Mega Turbo',42),f('X-Tudo El Shaddai',45)]},
+  {id:'ad',nome:'Adicionais',itens:[f('Ovo',2),f('Molho verde 50 g',3),f('Molho picante 50 g',2),f('Baconese 50 g',2),f('Carne artesanal 90 g',5)]},
   {id:'bat',nome:'Batata',itens:[
-    v('Batata Simples',[['300 g',19],['500 g',24],['700 g',28]]),
-    v('Batata Especial',[['300 g',22],['500 g',27],['700 g',35]]),
-    v('Torre Adonai',[['P · 500 g',32],['M · 700 g',39],['G · 1000 g',49]]),
-    v('Torre Nissi',[['P · 500 g',38],['M · 700 g',45],['G · 1000 g',55]]),
-    v('Torre Elohim',[['P · 500 g',38],['M · 700 g',45],['G · 1000 g',55]]),
-    v('Torre Shalom',[['P · 500 g',40],['M · 700 g',47],['G · 1000 g',57]]),
-    v('Torre Jireh',[['P · 500 g',40],['M · 700 g',47],['G · 1000 g',57]]),
-    v('Torre Rafah',[['P · 500 g',47],['M · 700 g',54],['G · 1000 g',64]])]},
+    v('Batata Simples',[['300 g',20],['500 g',30],['700 g',40]]),
+    v('Batata Especial',[['300 g',31],['500 g',42],['700 g',52]]),
+    v('Torre Adonai',[['P · 500 g',52],['M · 700 g',62],['G · 1000 g',76]]),
+    v('Torre Nissi',[['P · 500 g',52],['M · 700 g',62],['G · 1000 g',76]]),
+    v('Torre Elohim',[['P · 500 g',68],['M · 700 g',78]]),
+    v('Torre Shalom',[['P · 500 g',52],['M · 700 g',62],['G · 1000 g',76]]),
+    v('Torre Jireh',[['P · 500 g',68],['M · 700 g',78]]),
+    v('Torre Rafah',[['P · 500 g',68],['M · 700 g',78]])]},
   {id:'pas',nome:'Pastel',itens:[f('Pastel de Presunto',21.9),f('Pastel de Frango Desfiado',23.9),f('Pastel de Carne Moída',25.9),f('Pastel de Bacon',28),f('Pastel de Carne Seca',30),f('Pastel Da Casa',32),f('Pastel doce Chocolate e Morango',18),f('Pastel doce Romeu e Julieta',18),f('Pastel doce Coco e Ninho',18)]},
-  {id:'cmb',nome:'Combos',itens:[f('Pizza Broto',39.99,'Informe o sabor em Obs.'),f('Combo 1',40,'1 hambúrguer + batata 300 g + 1 refri lata'),f('Combo 2',49,'2 hambúrgueres + 1 refri lata'),f('Combo 3',58,'3 hambúrgueres + 1 refri lata'),f('2 pizzas de 4 fatias + refri 1 L',59.99)]},
+  {id:'cmb',nome:'Combos',itens:[f('Pizza Broto',40,'Informe o sabor em Obs.'),f('Combo 1',39.99,'1 hambúrguer artesanal simples + batata frita 300 g + bacon + linguiça + cheddar'),f('Combo 2',49.99,'2 hambúrgueres artesanais simples + batata frita 300 g + bacon + linguiça + cheddar'),f('Combo 3',59.99,'3 hambúrgueres artesanais simples + batata frita 300 g + bacon + linguiça + cheddar'),f('2 pizzas de 4 fatias + refri 1 L',59.99)]},
   {id:'suc',nome:'Sucos',itens:[
     v('Suco de Cajá',[['300 ml',8],['1 L',24]]),v('Suco de Cajú',[['300 ml',8],['1 L',24]]),v('Suco de Goiaba',[['300 ml',8],['1 L',24]]),v('Suco de Limão',[['300 ml',8],['1 L',24]]),v('Suco de Acerola',[['300 ml',8],['1 L',24]]),
     v('Suco de Laranja',[['300 ml',9],['1 L',25]]),v('Suco de Graviola',[['300 ml',9],['1 L',25]]),v('Suco de Abacaxi',[['300 ml',9],['1 L',25]]),v('Suco de Maracujá',[['300 ml',9],['1 L',25]])]},
@@ -136,6 +142,48 @@ function rebuildCatalog(){
     if(it.pz){SABORES.push({id:SABORES.length,pid:it.id,nome:it.nome,tipo:it.tipo==='Doces'?'Doces':'Salgadas',preco:it.pz})}
     else{var e=Object.assign({},it);e.cat=c.id;e.i=FLAT.length;FLAT.push(e)}
   })});
+}
+/* Cardápio novo no aparelho que já tem catálogo salvo: uma vez por CARDAPIO_VER,
+   os produtos do cardápio (casados por categoria + nome, sem acento/caixa) recebem
+   preço/variações do seed e os que faltam entram com id novo — ids, atalhos,
+   produtos próprios e categorias próprias ficam como estão. Só o det do cardápio
+   sobrescreve; det próprio em produto sem det no cardápio é preservado. Bebidas e
+   Espetinhos não estavam nas páginas novas: se a categoria foi apagada, não volta
+   sozinha (existindo, os preços dela também são conferidos pelo seed). Depois da
+   migração, editar preço em Ajustes > Produtos volta a valer — ela não roda de novo. */
+function atualizaCardapio(cfg){
+  if(!cfg||!Array.isArray(cfg.cats)||cfg.cardapioVer>=CARDAPIO_VER) return;
+  var usados={};
+  cfg.cats.forEach(function(c){c.itens.forEach(function(it){usados[it.id]=1})});
+  function novoId(){var n=0;while(usados['p'+n])n++;usados['p'+n]=1;return 'p'+n}
+  seedCats().forEach(function(sc){
+    var cat=cfg.cats.filter(function(c){return c.id===sc.id})[0];
+    if(!cat){
+      if(sc.id==='ref'||sc.id==='esp') return;
+      cat={id:sc.id,nome:sc.nome,itens:[]};cfg.cats.push(cat);
+    }
+    sc.itens.forEach(function(si){
+      var it=cat.itens.filter(function(x){return norm(x.nome)===norm(si.nome)})[0];
+      if(!it){
+        it={id:novoId(),nome:si.nome,det:si.det||''};
+        if(si.sabor) it.sabor=true;
+        cat.itens.push(it);
+      }
+      if(si.pz){it.pz={P:si.pz.P,M:si.pz.M,G:si.pz.G};it.tipo=si.tipo;delete it.preco;delete it.vars}
+      else if(si.vars){it.vars=si.vars.map(function(x){return {rot:x.rot,preco:x.preco}});delete it.preco;delete it.pz;delete it.tipo}
+      else{it.preco=si.preco;delete it.vars;delete it.pz;delete it.tipo}
+      if(si.det) it.det=si.det;
+    });
+  });
+  /* atalho fixo numa variação que saiu do cardápio (ex.: Torre Elohim G, que não
+     existe mais) volta a perguntar o tamanho em vez de virar "Revisar atalho" */
+  (cfg.favoritos||[]).forEach(function(fv){
+    if(!fv||fv.t!=='prod'||!fv.tam) return;
+    var it=null;
+    cfg.cats.forEach(function(c){c.itens.forEach(function(x){if(x.id===fv.pid)it=x})});
+    if(it&&it.vars&&!it.vars.some(function(x){return x.rot===fv.tam})) fv.tam='';
+  });
+  cfg.cardapioVer=CARDAPIO_VER;
 }
 
 /* ---------- estado ---------- */
@@ -267,6 +315,7 @@ function normalize(o){
     x.comandas=x.comandas.filter(Boolean).map(repairCmd);
   });
   if(typeof o.notas!=='string') o.notas='';
+  atualizaCardapio(o.cfg);
   o.v=2;
   return o;
 }
