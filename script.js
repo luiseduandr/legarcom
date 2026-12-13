@@ -658,12 +658,40 @@ function renderNav(){
     }else if(dot) dot.remove();
   });
 }
+
+/* Voltar nativo do Android (v1.1.0): cada nível de navegação empilha uma
+   entrada no histórico — aba, mesa aberta, conta (resumo) e folha aberta.
+   O voltar desfaz um nível por vez: fecha a folha, volta da conta ao
+   pedido, da mesa às Mesas e de outra aba para Mesas. */
+var navKeyAtual='mesas', navPopping=false;
+function navKey(){return ui.sheet?'folha':ui.mesa!==null?(ui.dtab==='res'?'conta':'mesa'):ui.tab}
+function navSync(){
+  var k=navKey();
+  if(k===navKeyAtual)return;
+  var anterior=navKeyAtual; navKeyAtual=k;
+  if(navPopping)return;
+  /* fechar folha/mesa/aba pela própria interface consome a entrada */
+  var nivel={mesas:0,fin:1,ajustes:1,mesa:1,conta:2,folha:3};
+  if((nivel[k]||0)<(nivel[anterior]||0)){navPopping=true;history.back();setTimeout(function(){navPopping=false},0);return}
+  history.pushState({nav:k},'');
+}
+addEventListener('popstate',function(){
+  if(navPopping)return;
+  navPopping=true;
+  if(ui.sheet)closeSheet();
+  else if(ui.mesa!==null&&ui.dtab==='res'){ui.dtab='prod';renderDetail()}
+  else if(ui.mesa!==null)backToMesas();
+  else if(ui.tab!=='mesas'){ui.tab='mesas';renderMain();window.scrollTo(0,0)}
+  navKeyAtual=navKey();
+  setTimeout(function(){navPopping=false},0);
+});
+
 function renderMain(){
   var y=window.scrollY;
   try{
     var h = ui.tab==='fin'? finHTML() : ui.tab==='ajustes'? ajustesHTML() : mesasHTML();
     $('#view').innerHTML=h;
-    renderNav();
+    renderNav();typeof navSync==="function"&&navSync();
     window.scrollTo(0,y);
   }catch(err){
     console.error(err);
@@ -1301,7 +1329,7 @@ function syncTabs(){
 
 function renderDetail(){
   var d=$('#detail');
-  if(ui.mesa===null){d.hidden=true;lock();return}
+  if(ui.mesa===null){d.hidden=true;lock();typeof navSync==="function"&&navSync();return}
   d.hidden=false;
   renderHead();
   var b=$('#dBody');
@@ -1318,7 +1346,7 @@ function renderDetail(){
   prod.scrollTop=sp; res.scrollTop=sr;
   placeTrack(true);
   $('#dBar').innerHTML=barHTML();
-  lock();
+  lock();typeof navSync==="function"&&navSync();
 }
 var MORE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
 function mesaTemItens(m){return m.comandas.some(function(x){return x.itens.length})}
@@ -1794,12 +1822,12 @@ function animaTela(el){
    avanço de passo animado (M-02); nenhuma aberta = abertura 200ms. */
 function openSheet(s,volta){
   var passo=!!ui.sheet;
-  ui.sheet=s;renderSheet(volta?'volta':passo?'passo':'abrir');
+  ui.sheet=s;renderSheet(volta?'volta':passo?'passo':'abrir');typeof navSync==="function"&&navSync();
 }
 /* v44.32.0: fechar é instantâneo em toda ação (×, scrim, ‹ de folha de
    um passo, salvar/adicionar/escolher/concluir/cancelar/confirmar, Esc)
    — some no mesmo frame, como na v44.29.0. */
-function closeSheet(){ui.sheet=null;var el=$('#sheet');if(el){el.hidden=true;el.innerHTML=''}lock()}
+function closeSheet(){ui.sheet=null;var el=$('#sheet');if(el){el.hidden=true;el.innerHTML=''}lock();typeof navSync==="function"&&navSync()}
 function renderSheet(modo){
   var el=$('#sheet');
   if(!ui.sheet){closeSheet();return}
