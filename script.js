@@ -52,27 +52,29 @@ function durCurta(t){
 }
 var hhmm=function(t){return new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
 var svg=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
+/* Ícones: Lucide oficial (lucide-static 0.469.0, ISC), traço 2 na grade 24.
+   Categorias sem desenho Lucide usam o equivalente aprovado (ex.: fries=popcorn). */
 var IC={
-  plus:svg('<path d="M12 5v14M5 12h14"/>'),
-  truck:svg('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'),
-  bag:svg('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
-  minus:svg('<path d="M5 12h14"/>'),
-  clock:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
-  grid:svg('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
-  receipt:svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
-  check:svg('<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/>'),
-  back:svg('<path d="m15 5-7 7 7 7"/>'),
-  x:svg('<path d="M6 6l12 12M18 6 6 18"/>'),
-  trash:svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
-  calc:svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'),
-  card:svg('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'),
-  backup:svg('<path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14"/>'),
-  pdf:svg('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h5M10 17h5"/>'),
-  sliders:svg('<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>'),
-  pen:svg('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
-  lupa:svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
-  bell:svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7"/><path d="M10 19a2 2 0 0 0 4 0"/>'),
-  swap:svg('<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>')
+  plus:svg('<path d="M5 12h14" /> <path d="M12 5v14" />'),
+  truck:svg('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" />'),
+  bag:svg('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" />'),
+  minus:svg('<path d="M5 12h14" />'),
+  clock:svg('<circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" />'),
+  grid:svg('<rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" />'),
+  receipt:svg('<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M13 16H8" />'),
+  check:svg('<circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" />'),
+  back:svg('<path d="m15 18-6-6 6-6" />'),
+  x:svg('<path d="M18 6 6 18" /> <path d="m6 6 12 12" />'),
+  trash:svg('<path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" />'),
+  calc:svg('<rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" />'),
+  card:svg('<rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" />'),
+  backup:svg('<ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 12a9 3 0 0 0 5 2.69" /> <path d="M21 9.3V5" /> <path d="M3 5v14a9 3 0 0 0 6.47 2.88" /> <path d="M12 12v4h4" /> <path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16" />'),
+  pdf:svg('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" />'),
+  sliders:svg('<line x1="21" x2="14" y1="4" y2="4" /> <line x1="10" x2="3" y1="4" y2="4" /> <line x1="21" x2="12" y1="12" y2="12" /> <line x1="8" x2="3" y1="12" y2="12" /> <line x1="21" x2="16" y1="20" y2="20" /> <line x1="12" x2="3" y1="20" y2="20" /> <line x1="14" x2="14" y1="2" y2="6" /> <line x1="8" x2="8" y1="10" y2="14" /> <line x1="16" x2="16" y1="18" y2="22" />'),
+  pen:svg('<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />'),
+  lupa:svg('<circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" />'),
+  bell:svg('<path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />'),
+  swap:svg('<path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" />')
 };
 
 /* ---------- cardápio ---------- */
@@ -757,8 +759,8 @@ function tipoIndicador(m){
 }
 /* aviso em linha única (v32): o aviso é uma linha de texto colorida e a ação, um botão redondo.
    Turquesa com seta = passar ao caixa. Vermelho com check = confirmar servida, entregue ou retirado. */
-var IC_PASSAR=svg('<path d="M4 12h15M13 6l6 6-6 6"/>');
-var IC_FEITO=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
+var IC_PASSAR=svg('<path d="M5 12h14" /> <path d="m12 5 7 7-7 7" />');
+var IC_FEITO=svg('<path d="M20 6 9 17l-5-5" />');
 function atrasoLegenda(tipo){
   if(tipo==='delivery') return 'Entrega atrasada há';
   if(tipo==='retirada') return 'Retirada atrasada há';
@@ -843,7 +845,7 @@ function mesasHTML(){
 }
 /* v44.9 — Avisos na mesa no mesmo padrão das taxas/virada: linha única,
    tocar na linha liga/desliga, tocar no valor abre a folha padronizada (v44.8).
-   Desligado mostra só "Desativada" e não abre a folha; o tempo fica guardado. */
+   Desligado não mostra valor nem abre a folha (interruptor + linha apagada dizem); o tempo fica guardado. */
 function ajAvisoRowHTML(kind){
   var a=S.cfg[kind], on=a.ligado!==false;
   var tit=kind==='lembrete'?'Passar ao caixa':'Poss\u00edvel atraso';
@@ -851,7 +853,7 @@ function ajAvisoRowHTML(kind){
   var h='<button type="button" class="aj-row'+(on?'':' off')+'" data-act="'+kind+'-toggle" role="switch" aria-checked="'+on+'" aria-label="'+tit+'">'+
     '<span class="aj-ic-sm">'+(kind==='lembrete'?IC.bell:IC.clock)+'</span>'+
     '<span class="aj-tx"><b>'+tit+'</b></span>'+
-    (on?'<span class="aj-val" data-act="aj-aviso-open" data-k="'+kind+'" role="button" tabindex="0" aria-label="Alterar valor: '+val+'">'+val+' \u203a</span>':'<span class="aj-val">Desativada</span>')+
+    (on?'<span class="aj-val" data-act="aj-aviso-open" data-k="'+kind+'" role="button" tabindex="0" aria-label="Alterar valor: '+val+'">'+val+' \u203a</span>':'')+
     '<span class="switch'+(on?' on':'')+'" aria-hidden="true"><i></i></span></button>';
   return {chave:kind==='lembrete'?'avisos na mesa passar ao caixa lembrar servida':'avisos na mesa poss\u00edvel atraso avisar atraso', html:h};
 }
@@ -883,7 +885,7 @@ function ajRowHTML(o){
 /* v43 — linha única da taxa: o valor abre a folha; tocar na linha (fora do valor) liga/desliga.
    O valor é um span com data-act dentro do botão da linha: o clique usa closest('[data-act]'),
    então o toque no valor abre a folha sem disparar o toggle junto. Desligada, mostra só
-   "Desativada" e não abre a folha. */
+   valor some e não abre a folha (interruptor + linha apagada dizem). */
 function ajTaxaRowHTML(kind){
   var on=kind==='taxa'?S.cfg.taxaOn!==false:S.cfg.deliveryOn!==false;
   var tit=kind==='taxa'?'Taxa da maquininha':'Taxa do delivery';
@@ -892,7 +894,7 @@ function ajTaxaRowHTML(kind){
   var h='<button type="button" class="aj-row'+(on?'':' off')+'" data-act="'+(kind==='taxa'?'taxa-toggle':'delivery-toggle')+'" role="switch" aria-checked="'+on+'" aria-label="'+tit+'">'+
     '<span class="aj-ic-sm">'+(kind==='taxa'?IC.card:IC.truck)+'</span>'+
     '<span class="aj-tx"><b>'+tit+'</b></span>'+
-    (on?'<span class="aj-val" data-act="'+open+'" role="button" tabindex="0" aria-label="Alterar valor: '+val+'">'+val+' ›</span>':'<span class="aj-val">Desativada</span>')+
+    (on?'<span class="aj-val" data-act="'+open+'" role="button" tabindex="0" aria-label="Alterar valor: '+val+'">'+val+' ›</span>':'')+
     '<span class="switch'+(on?' on':'')+'" aria-hidden="true"><i></i></span></button>';
   return {chave:tit+' '+val+' taxa'+(kind==='taxa'?' credito cartao':' entrega'), html:h};
 }
@@ -902,7 +904,7 @@ function ajViradaRowHTML(){
   var h='<button type="button" class="aj-row'+(on?'':' off')+'" data-act="virada-toggle" role="switch" aria-checked="'+on+'" aria-label="Virada do expediente">'+
     '<span class="aj-ic-sm">'+IC.clock+'</span>'+
     '<span class="aj-tx"><b>Virada do expediente</b></span>'+
-    (on?'<span class="aj-val" data-act="aj-virada-open" role="button" tabindex="0" aria-label="Alterar hora da virada: '+viradaFmt(S.cfg.virada)+'">'+viradaFmt(S.cfg.virada)+' ›</span>':'<span class="aj-val">Desativada</span>')+
+    (on?'<span class="aj-val" data-act="aj-virada-open" role="button" tabindex="0" aria-label="Alterar hora da virada: '+viradaFmt(S.cfg.virada)+'">'+viradaFmt(S.cfg.virada)+' ›</span>':'')+
     '<span class="switch'+(on?' on':'')+'" aria-hidden="true"><i></i></span></button>';
   return {chave:'virada do expediente hora dia caixa', html:h};
 }
@@ -922,7 +924,7 @@ function ajustesRowsHTML(){
     if(q&&!vis.length) return '';
     return (rot?'<h2 class="sec-label">'+rot+'</h2>':'')+vis.map(function(it){return it.html}).join('');
   }
-  var h=grupo('',[{chave:'backup nuvem conta google sincronizar',html:backupCardHTML()}]);
+  var h=grupo('BACKUP',[{chave:'backup nuvem conta google sincronizar',html:backupCardHTML()}]);
   h+=grupo('SALÃO',[ajMesasRowHTML()]);
   h+=grupo('CARDÁPIO',[
     {chave:'produtos cardápio',html:ajRowHTML({ic:IC.receipt,titulo:'Produtos',valor:nProdutos()+' · '+CATS.length+' cat.',act:'aj-prods'})},
@@ -1335,7 +1337,7 @@ function finHTML(){
     (exp.top.length?'<div class="sec">Mais vendidos</div>'+exp.top.map(function(it){return '<div class="line"><span>'+it.q+'× '+esc(it.n)+'</span><span>'+fmt(it.v)+'</span></div>'}).join(''):'')+
     '</details>'+
     '<button class="btn sm wide" style="margin-top:12px" data-act="fin-pdf-per"'+(list.length?'':' disabled')+'>'+IC.pdf+' Gerar PDF · '+FIN_LAB[f]+'</button></div>'+
-    '<div class="fin-search-row"><div class="cf-search">'+IC.lupa+'<input id="finQ" type="search" data-bind="finq" placeholder="Buscar mesa, nome ou horário" autocomplete="off" value="'+esc(ui.finQ||'')+'"></div><button class="flt-btn" data-act="fin-filter-open" aria-label="Abrir filtros" title="Filtros">'+svg('<path d="M4 6h16M7 12h10M10 18h4"/><circle cx="8" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/>')+'</button></div>'+
+    '<div class="fin-search-row"><div class="cf-search">'+IC.lupa+'<input id="finQ" type="search" data-bind="finq" placeholder="Buscar mesa, nome ou horário" autocomplete="off" value="'+esc(ui.finQ||'')+'"></div><button class="flt-btn" data-act="fin-filter-open" aria-label="Abrir filtros" title="Filtros">'+svg('<path d="M3 6h18" /> <path d="M7 12h10" /> <path d="M10 18h4" />')+'</button></div>'+
     '<div id="finList">'+finCardsHTML()+'</div>'+
     (S.fin.length?'<button class="btn ghost sm danger wide" data-act="fin-clear">Apagar todo o histórico</button>':'')+
     (ui.finFiltersOpen?filterPanelHTML('Filtros','FORMA DE PAGAMENTO','fin-filter-outside','fin-filter-inside','fin-filter-close',[['','Todas'],['debito','Débito'],['dinheiro','Dinheiro'],['credito','Crédito'],['pix','Pix']],ui.finMet||'','fin-met','m'):'')+
@@ -1397,10 +1399,10 @@ function renderDetail(){
   $('#dBar').innerHTML=barHTML();
   lock();typeof navSync==="function"&&navSync();
 }
-var MORE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
+var MORE=svg('<circle cx="12" cy="12" r="1" /> <circle cx="12" cy="5" r="1" /> <circle cx="12" cy="19" r="1" />');
 function mesaTemItens(m){return m.comandas.some(function(x){return x.itens.length})}
-var IC_EXCLUIR_ITEM=svg('<path d="M9 6h11M9 12h11M9 18h6M3 6l3 3M6 6L3 9"/>');
-var IC_SAIR=svg('<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>');
+var IC_EXCLUIR_ITEM=svg('<path d="M11 12H3" /> <path d="M16 6H3" /> <path d="M16 18H3" /> <path d="m19 10-4 4" /> <path d="m15 10 4 4" />');
+var IC_SAIR=svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" />');
 /* comanda escolhida no menu: a marcada nas fichas ou, na falta dela, a atual */
 function menuCmd(m,s){
   return m.comandas.filter(function(c){return c.id===s.cid})[0]||curCmd();
@@ -1470,9 +1472,9 @@ function estadoSheetHTML(){
     return '<button type="button" role="radio" aria-checked="'+on+'" class="ord-opt est-opt est-'+o[0]+(on?' on':'')+'"'+(ok?'':' disabled')+' data-act="estado-set" data-v="'+o[0]+'"><i class="est-dot" aria-hidden="true"></i><span><b>'+o[1]+'</b>'+(ok?'':'<small>'+o[3]+'</small>')+'</span><i class="ord-ring">'+(on?IC_TICK:'')+'</i></button>';
   }).join('')+'</div></div>';
 }
-var IC_LOCAL=svg('<path d="M4 10h16M6 10v9M18 10v9M5 10l1-5h12l1 5"/>');
-var IC_CHEV=svg('<path d="M6 9l6 6 6-6"/>');
-var IC_CHEV_UP=svg('<path d="M6 15l6-6 6 6"/>');
+var IC_LOCAL=svg('<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" />');
+var IC_CHEV=svg('<path d="m6 9 6 6 6-6" />');
+var IC_CHEV_UP=svg('<path d="m18 15-6-6-6 6" />');
 function durHM(t){return dur(t)||'0 min'}
 function renderHead(){
   var m=curMesa(); if(!m) return;
@@ -1621,8 +1623,8 @@ function recExtraHTML(c,r){
     (r.entregue==='outro'?'<div class="money"><span>R$</span><input id="recOutro" inputmode="decimal" data-bind="rec.outro" value="'+esc(r.outro)+'" aria-label="Valor entregue" autocomplete="off"></div>':'')+
     '</div>';
 }
-var FORMA_IC={pix:'M12 3l9 9-9 9-9-9z',dinheiro:'M3 7h18v10H3zM12 10a2 2 0 100 4 2 2 0 000-4z',debito:'M3 6h18v12H3zM3 10h18',credito:'M3 6h18v12H3zM3 10h18M7 14h4'};
-function formaIc(k){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="'+FORMA_IC[k]+'"/></svg>'}
+var FORMA_IC={pix:'<rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" />',dinheiro:'<rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" />',debito:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />',credito:'<rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" />'};
+function formaIc(k){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FORMA_IC[k]+'</svg>'}
 function recFormHTML(c,r){
   var e=recEstado(c,r), rest=restante(c);
   var h='<label class="sec-label" for="recValor">Receber agora</label>'+
@@ -1675,7 +1677,7 @@ function finishState(m){
 function barHTML(){
   var m=curMesa(), c=curCmd(); if(!m||!c)return '';
   if(ui.dtab==='prod'){
-    var nv=mesaNovos(m), emConta=m.status==='conta', semItens=mesaQtd(m)===0, seta=svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
+    var nv=mesaNovos(m), emConta=m.status==='conta', semItens=mesaQtd(m)===0, seta=svg('<path d="M5 12h14" /> <path d="m12 5 7 7-7 7" />');
     /* rodapé em 3 passos (v44.14): Passar (NN) → Servida/Entregue/Retirado
        (marca servida já alterando o estado, mesmo caminho do seletor do topo)
        → Conta. Em Conta segue "Ver conta"; mesa vazia, "Conta" desativado. */
@@ -1702,7 +1704,7 @@ function barHTML(){
   return '<div class="wrap">'+(tc?'<b class="ct-troco'+(tc.indexOf('Faltam')===0?' falta':'')+'" id="recTroco" role="status">'+tc+'</b>':'')+'<button type="button" class="pass-btn ct-go" data-act="'+act+'"'+id+(dis?' disabled':'')+'>'+rot+'</button></div>';
 }
 
-var PENCIL=svg('<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>');
+var PENCIL=svg('<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />');
 function remember(label,fn){hist.push({label:label,fn:fn});if(hist.length>15)hist.shift()}
 function undoLast(){
   var h=hist.pop();
@@ -1934,38 +1936,38 @@ function sheetHTML(s){
 
 /* adicionar item */
 var CAT_ICONS=[
-  ['pizza','Pizza','<path class="f" d="M3 7c5.5-3.5 12.5-3.5 18 0L12 21z"/><circle cx="9.5" cy="10" r="1.1"/><circle cx="14.5" cy="10.5" r="1.1"/><circle cx="12" cy="15" r="1.1"/>'],
-  ['burger','Hambúrguer','<path class="f" d="M4 10.5C4 7 7.5 4.5 12 4.5s8 2.5 8 6z"/><path d="M3.5 14c1.5 1.2 2.5 1.2 4 0s2.5-1.2 4 0 2.5 1.2 4 0 2.5-1.2 4.5 0"/><path d="M4 17h16v1.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>'],
-  ['sandwich','Sanduíche','<path class="f" d="M4 10 12 5l8 5z"/><path d="M5 10v9h14v-9"/><path d="M5 14.5h14"/>'],
-  ['hotdog','Cachorro-quente','<g transform="rotate(-35 12 12)"><rect class="f" x="2" y="8" width="20" height="8" rx="4"/><path d="M5 12c2-1.6 3.4-1.6 4.8 0s2.600 1.600 4.200 0 2.800-1.600 4.200 0"/></g>'],
-  ['fries','Batata frita','<path class="f" d="M6 11h12l-1.500 10h-9z"/><path d="M8.500 11 8 5.500M12 11V4M15.500 11 16 5.500"/>'],
-  ['pastel','Pastel','<path class="f" d="M3 17a9 9 0 0 1 18 0z"/><path d="M7.500 17a4.500 4.500 0 0 1 9 0" stroke-dasharray="1.800 2.400"/>'],
-  ['bag','Combo','<path class="f" d="M5 8h14l-1 12H6z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/><path d="M9.500 13c1 1.500 4 1.500 5 0"/>'],
-  ['juice','Suco','<path class="f" d="M6.500 7h11L16 20H8z"/><path d="M13.500 7 15.500 3h3"/><path d="M7 12h10"/>'],
-  ['can','Refrigerante','<rect x="6.500" y="3" width="11" height="18" rx="2.500"/><path class="f" d="M6.500 7.500h11v9h-11z"/>'],
-  ['beer','Cerveja','<path d="M5 8h11v11.500a1.500 1.500 0 0 1-1.500 1.500h-8A1.500 1.500 0 0 1 5 19.500z"/><path d="M16 10h2.500a1.500 1.500 0 0 1 1.500 1.500v4a1.500 1.500 0 0 1-1.500 1.500H16"/><path class="f" d="M5 8a2.500 2.500 0 0 1 3-2.500 3 3 0 0 1 5 0A2.500 2.500 0 0 1 16 8z"/><path d="M8.500 12v5M12.500 12v5"/>'],
-  ['water','Água','<path class="f" d="M10 2.500h4v2.500l1.500 2.500V20a1.500 1.500 0 0 1-1.500 1.500h-4A1.500 1.500 0 0 1 8.500 20V7.500L10 5z"/><path d="M8.500 12h7"/>'],
-  ['coffee','Café','<path class="f" d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M8 3c-1 1.500 1 2.500 0 4M12 3c-1 1.500 1 2.500 0 4"/>'],
-  ['icecream','Sorvete / Creme','<path d="M8 13l4 9 4-9"/><path class="f" d="M6.500 13a5.500 5.500 0 0 1 11 0z"/><path d="M12 7.500V6"/>'],
-  ['cake','Bolo','<path class="f" d="M4 20v-7h16v7z"/><path d="M4 13c0-2 2-3 4-3h8c2 0 4 1 4 3"/><path d="M12 10V6.500M12 4.500v.2"/>'],
-  ['skewer','Espetinho','<g transform="rotate(-45 12 12)"><path d="M1.500 12h21"/><rect class="f" x="5" y="8.500" width="4" height="7" rx="1.500"/><rect class="f" x="10" y="8" width="4" height="8" rx="1.500"/><rect class="f" x="15" y="8.500" width="4" height="7" rx="1.500"/></g>'],
-  ['steak','Carne','<path class="f" d="M5 8c0-3 4-4.500 8-4s7 2 6.500 6-2 7-7 8.500S3.500 17 4.500 12z"/><circle cx="14" cy="10" r="2"/>'],
-  ['chicken','Frango','<circle class="f" cx="15" cy="9" r="6"/><path d="M11 13 5.500 18.500"/><circle cx="4.500" cy="18" r="1.600"/><circle cx="6.500" cy="20" r="1.600"/>'],
-  ['fish','Peixe','<path class="f" d="M2.500 12c2.500-4.500 8-6 12.500-3.500L21 6v12l-6-2.500C10.500 18 5 16.500 2.500 12z"/><circle cx="8" cy="11.500" r=".8"/>'],
-  ['leaf','Saudável','<path class="f" d="M5 19C5 10 11 5 20 4c0 9-5 15-13 15z"/><path d="M5 19 14 10"/>'],
-  ['egg','Ovo','<path class="f" d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/>'],
-  ['cheese','Queijo','<path class="f" d="M3 10l11-6 7 3v11H3z"/><path d="M3 10l7 3 11-6"/><circle cx="8" cy="16.500" r="1"/><circle cx="15" cy="15.500" r="1.300"/>'],
-  ['bowl','Caldos / Sopas','<path class="f" d="M3 11h18c0 5-3.500 9-9 9s-9-4-9-9z"/><path d="M8 21h8M9 3.500c-1 1.200 1 2.300 0 3.500M13.500 3.500c-1 1.200 1 2.300 0 3.500"/>'],
-  ['utensils','Pratos','<path d="M6 3v6a2.500 2.500 0 0 0 5 0V3M8.500 3v18"/><path class="f" d="M17 21V3c-2 1.500-3 4-3 7s1 4 3 4"/>'],
-  ['wine','Vinho','<path d="M7 3h10v6a5 5 0 0 1-10 0z"/><path class="f" d="M7 8h10v1a5 5 0 0 1-10 0z"/><path d="M12 14v7M8 21h8"/>'],
-  ['cocktail','Drinks','<path class="f" d="M4 4h16l-8 9z"/><path d="M12 13v8M8 21h8M15.500 2 13 8"/>'],
-  ['cupcake','Doces','<path class="f" d="M6 12h12l-1.500 9h-9z"/><path d="M5 12a4 4 0 0 1 3-4 4 4 0 0 1 8 0 4 4 0 0 1 3 4z"/><path d="M12 4V3"/>'],
-  ['donut','Donut','<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M7 8l1.500 1M16.500 8l-1.500 1.200M7.500 15.500l1.500-1M16.500 15l-1.500-1"/>'],
-  ['bread','Pães','<path class="f" d="M5 10c0-3.500 3-6 7-6s7 2.500 7 6v1a2 2 0 0 1-2 2v6H7v-6a2 2 0 0 1-2-2z"/><path d="M9.500 8v2M12 7.500v2.500M14.500 8v2"/>'],
-  ['plus','Adicionais','<circle class="f" cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'],
-  ['star','Destaques','<path class="f" d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/>'],
-  ['tag','Promoções','<path class="f" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>'],
-  ['dots','Outros','<rect class="f" x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2"/>']
+  ['pizza','Pizza','<path d="m12 14-1 1" /> <path d="m13.75 18.25-1.25 1.42" /> <path d="M17.775 5.654a15.68 15.68 0 0 0-12.121 12.12" /> <path d="M18.8 9.3a1 1 0 0 0 2.1 7.7" /> <path d="M21.964 20.732a1 1 0 0 1-1.232 1.232l-18-5a1 1 0 0 1-.695-1.232A19.68 19.68 0 0 1 15.732 2.037a1 1 0 0 1 1.232.695z" />'],
+  ['burger','Hambúrguer','<path d="m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777" /> <path d="M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25" /> <path d="M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9" /> <path d="m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2" /> <rect width="20" height="4" x="2" y="11" rx="1" />'],
+  ['sandwich','Sanduíche','<path d="m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777" /> <path d="M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25" /> <path d="M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9" /> <path d="m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2" /> <rect width="20" height="4" x="2" y="11" rx="1" />'],
+  ['hotdog','Cachorro-quente','<path d="m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777" /> <path d="M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25" /> <path d="M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9" /> <path d="m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2" /> <rect width="20" height="4" x="2" y="11" rx="1" />'],
+  ['fries','Batata frita','<path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4" /> <path d="M10 22 9 8" /> <path d="m14 22 1-14" /> <path d="M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z" />'],
+  ['pastel','Pastel','<path d="m4.6 13.11 5.79-3.21c1.89-1.05 4.79 1.78 3.71 3.71l-3.22 5.81C8.8 23.16.79 15.23 4.6 13.11Z" /> <path d="m10.5 9.5-1-2.29C9.2 6.48 8.8 6 8 6H4.5C2.79 6 2 6.5 2 8.5a7.71 7.71 0 0 0 2 4.83" /> <path d="M8 6c0-1.55.24-4-2-4-2 0-2.5 2.17-2.5 4" /> <path d="m14.5 13.5 2.29 1c.73.3 1.21.7 1.21 1.5v3.5c0 1.71-.5 2.5-2.5 2.5a7.71 7.71 0 0 1-4.83-2" /> <path d="M18 16c1.55 0 4-.24 4 2 0 2-2.17 2.5-4 2.5" />'],
+  ['bag','Combo','<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" />'],
+  ['juice','Suco','<path d="M21.66 17.67a1.08 1.08 0 0 1-.04 1.6A12 12 0 0 1 4.73 2.38a1.1 1.1 0 0 1 1.61-.04z" /> <path d="M19.65 15.66A8 8 0 0 1 8.35 4.34" /> <path d="m14 10-5.5 5.5" /> <path d="M14 17.85V10H6.15" />'],
+  ['can','Refrigerante','<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8" /> <path d="M5 8h14" /> <path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" /> <path d="m12 8 1-6h2" />'],
+  ['beer','Cerveja','<path d="M17 11h1a3 3 0 0 1 0 6h-1" /> <path d="M9 12v6" /> <path d="M13 12v6" /> <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z" /> <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />'],
+  ['water','Água','<path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z" /> <path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0" />'],
+  ['coffee','Café','<path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" />'],
+  ['icecream','Sorvete / Creme','<path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11" /> <path d="M17 7A5 5 0 0 0 7 7" /> <path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4" />'],
+  ['cake','Bolo','<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" /> <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" /> <path d="M2 21h20" /> <path d="M7 8v3" /> <path d="M12 8v3" /> <path d="M17 8v3" /> <path d="M7 4h.01" /> <path d="M12 4h.01" /> <path d="M17 4h.01" />'],
+  ['skewer','Espetinho','<path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8" /> <path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7" /> <path d="m2.1 21.8 6.4-6.3" /> <path d="m19 5-7 7" />'],
+  ['steak','Carne','<circle cx="12.5" cy="8.5" r="2.5" /> <path d="M12.5 2a6.5 6.5 0 0 0-6.22 4.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3A6.5 6.5 0 0 0 12.5 2Z" /> <path d="m18.5 6 2.19 4.5a6.48 6.48 0 0 1 .31 2 6.49 6.49 0 0 1-2.6 5.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5" />'],
+  ['chicken','Frango','<path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23" /> <path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59" />'],
+  ['fish','Peixe','<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" />'],
+  ['leaf','Saudável','<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />'],
+  ['egg','Ovo','<path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z" />'],
+  ['cheese','Queijo','<circle cx="9" cy="7" r="2" /> <path d="M7.2 7.9 3 11v9c0 .6.4 1 1 1h16c.6 0 1-.4 1-1v-9c0-2-3-6-7-8l-3.6 2.6" /> <path d="M16 13H3" /> <path d="M16 17H3" />'],
+  ['bowl','Caldos / Sopas','<path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z" /> <path d="M7 21h10" /> <path d="M19.5 12 22 6" /> <path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62" /> <path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62" /> <path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62" />'],
+  ['utensils','Pratos','<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />'],
+  ['wine','Vinho','<path d="M8 22h8" /> <path d="M7 10h10" /> <path d="M12 15v7" /> <path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" />'],
+  ['cocktail','Drinks','<path d="M8 22h8" /> <path d="M12 11v11" /> <path d="m19 3-7 8-7-8Z" />'],
+  ['cupcake','Doces','<path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" /> <path d="M8.5 8.5v.01" /> <path d="M16 15.5v.01" /> <path d="M12 12v.01" /> <path d="M11 17v.01" /> <path d="M7 14v.01" />'],
+  ['donut','Donut','<path d="M20.5 10a2.5 2.5 0 0 1-2.4-3H18a2.95 2.95 0 0 1-2.6-4.4 10 10 0 1 0 6.3 7.1c-.3.2-.8.3-1.2.3" /> <circle cx="12" cy="12" r="3" />'],
+  ['bread','Pães','<path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />'],
+  ['plus','Adicionais','<circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" />'],
+  ['star','Destaques','<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />'],
+  ['tag','Promoções','<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />'],
+  ['dots','Outros','<circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" />']
 ];
 var CAT_IC_BY={};CAT_ICONS.forEach(function(x){CAT_IC_BY[x[0]]=x});
 var DEF_IC={pizza:'pizza',xs:'burger',xe:'sandwich',ad:'plus',bat:'fries',pas:'pastel',cmb:'bag',suc:'juice',cre:'icecream',ref:'can',esp:'skewer',other:'dots',list:'utensils'};
@@ -1974,7 +1976,7 @@ function catIcKey(c){
   if(c&&CAT_IC_BY[c.ic]) return c.ic;
   return (c&&DEF_IC[c.id])||'tag';
 }
-function catSvg(key){return '<svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CAT_IC_BY[key][2]+'</svg>'}
+function catSvg(key){return '<svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CAT_IC_BY[key][2]+'</svg>'}
 function catIcon(c){return catSvg(catIcKey(c))}
 function icPickerHTML(sel){
   return '<div class="ic-grid" role="group" aria-label="Ícones">'+CAT_ICONS.map(function(i){return '<button type="button" class="ic-opt'+(i[0]===sel?' on':'')+'" data-act="cf-ic-pick" data-i="'+i[0]+'" aria-label="'+i[1]+'" title="'+i[1]+'">'+catSvg(i[0])+'</button>'}).join('')+'</div>';
@@ -2560,9 +2562,9 @@ function pizzaHTML(sh){
 }
 
 /* padrão de busca + filtro (igual ao da tela Finalizadas) */
-var IC_TICK=svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>');
-var IC_ORDEM=svg('<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>');
-var IC_FILTRO=svg('<path d="M4 6h16M7 12h10M10 18h4"/><circle cx="8" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/>');
+var IC_TICK=svg('<path d="M20 6 9 17l-5-5" />');
+var IC_ORDEM=svg('<path d="m21 16-4 4-4-4" /> <path d="M17 20V4" /> <path d="m3 8 4-4 4 4" /> <path d="M7 4v16" />');
+var IC_FILTRO=svg('<path d="M3 6h18" /> <path d="M7 12h10" /> <path d="M10 18h4" />');
 function searchRow(inp,withBtn,active){
   return '<div class="fin-search-row"><div class="cf-search">'+IC.lupa+inp+'</div>'+(withBtn?'<button type="button" class="flt-btn'+(active?' on':'')+'" data-act="sf-open" aria-label="Abrir filtros" title="Filtros">'+IC_FILTRO+'</button>':'')+'</div>';
 }

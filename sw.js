@@ -2,7 +2,7 @@
    IMPORTANTE: ao trocar qualquer arquivo do app (script.js, style.css, index.html...), mude o número da VERSION.
    Todos os arquivos do app são guardados juntos a cada versão, então nunca se misturam arquivos novos com antigos.
    A versão nova fica esperando; o app mostra "Nova versão disponível" e só troca quando a pessoa tocar em Atualizar. */
-const VERSION='v1.2.0';
+const VERSION='v1.2.1';
 const CACHE = 'le-garcom-v1-' + VERSION;
 const SHELL = [
   './',
