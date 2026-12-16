@@ -4,7 +4,7 @@ Controle de mesas, comandas e pagamentos do salão — PWA.
 
 **App no ar:** https://luiseduandr.github.io/legarcom/
 
-Versão atual v1.2.1. Publicado automaticamente pelo GitHub
+Versão atual v1.3.0. Publicado automaticamente pelo GitHub
 Actions a cada push na `main`.
 
 Publicado via GitHub Pages.

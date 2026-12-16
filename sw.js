@@ -2,7 +2,7 @@
    IMPORTANTE: ao trocar qualquer arquivo do app (script.js, style.css, index.html...), mude o número da VERSION.
    Todos os arquivos do app são guardados juntos a cada versão, então nunca se misturam arquivos novos com antigos.
    A versão nova fica esperando; o app mostra "Nova versão disponível" e só troca quando a pessoa tocar em Atualizar. */
-const VERSION='v1.2.1';
+const VERSION='v1.3.0';
 const CACHE = 'le-garcom-v1-' + VERSION;
 const SHELL = [
   './',
@@ -74,6 +74,24 @@ self.addEventListener('fetch', function (e) {
       }).catch(function () {
         return req.mode === 'navigate' ? caches.match('index.html') : Response.error();
       });
+    })
+  );
+});
+
+/* clique na notificação de aviso: foca o app e abre na mesa do aviso */
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var n = e.notification.data && e.notification.data.mesa;
+  var alvo = './' + (n ? '#mesa-' + n : '');
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (lista) {
+      for (var i = 0; i < lista.length; i++) {
+        if ('focus' in lista[i]) {
+          if (n && lista[i].navigate) lista[i].navigate(alvo).catch(function () {});
+          return lista[i].focus();
+        }
+      }
+      return clients.openWindow(alvo);
     })
   );
 });
